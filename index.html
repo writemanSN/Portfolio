@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamadou Bocar Mballo — Ingénieur Logiciel & Réseaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1B2D;
+    --bg-alt:#16243B;
+    --panel:#132133;
+    --line:#28405C;
+    --amber:#E8A33D;
+    --cyan:#5FA8D3;
+    --text:#EAEFF5;
+    --muted:#8CA0B8;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-attachment:fixed;
+    background-position:center;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(ellipse at 20% 0%, rgba(15,27,45,0) 0%, var(--bg) 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+  /* Trace line */
+  .trace{
+    position:fixed;
+    left:calc(50% - 460px - 28px);
+    top:0;
+    width:2px;
+    height:100%;
+    background:linear-gradient(var(--cyan), var(--amber));
+    opacity:.25;
+    z-index:0;
+  }
+  @media (max-width:980px){ .trace{display:none;} }
+
+  header{
+    padding:120px 0 80px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--amber);
+    letter-spacing:.08em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--amber);
+    border-radius:50%;
+    box-shadow:0 0 0 4px rgba(232,163,61,.15);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 4px rgba(232,163,61,.15);}
+    50%{box-shadow:0 0 0 8px rgba(232,163,61,.05);}
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.05;
+    letter-spacing:-.02em;
+  }
+  h1 span{color:var(--cyan);}
+  .role{
+    font-family:var(--font-mono);
+    color:var(--muted);
+    font-size:16px;
+    margin-top:18px;
+    max-width:560px;
+  }
+  .role .k{color:var(--amber);}
+  .lede{
+    margin-top:28px;
+    max-width:560px;
+    color:var(--text);
+    font-size:16.5px;
+  }
+  .meta-row{
+    margin-top:36px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .meta-chip{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .meta-chip a{color:var(--text);}
+  .meta-chip a:hover{color:var(--cyan);}
+
+  /* Node section header */
+  section{padding:70px 0;position:relative;}
+  .node-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:40px;
+  }
+  .node-dot{
+    width:14px;height:14px;
+    border:2px solid var(--cyan);
+    border-radius:50%;
+    background:var(--bg);
+    flex-shrink:0;
+    position:relative;
+  }
+  .node-dot::after{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:5px;height:5px;
+    background:var(--cyan);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .node-title{
+    font-family:var(--font-display);
+    font-size:24px;
+    font-weight:600;
+  }
+  .node-tag{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--amber);
+  }
+  hr.rule{
+    border:none;
+    border-top:1px dashed var(--line);
+    margin:0 0 40px;
+  }
+
+  /* profil */
+  .profile-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:32px;
+    font-size:16px;
+    position:relative;
+  }
+  .profile-card::before{
+    content:"//";
+    font-family:var(--font-mono);
+    color:var(--muted);
+    font-size:12px;
+    position:absolute;
+    top:14px; left:16px;
+  }
+  .profile-card p{padding-top:6px;color:var(--text);}
+
+  /* timeline (formation) */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .tl-item{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .tl-item:last-child{border-bottom:1px solid var(--line);}
+  .tl-year{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--cyan);
+    padding-top:2px;
+  }
+  .tl-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:17px;
+  }
+  .tl-sub{color:var(--muted);font-size:14px;margin-top:2px;}
+  .tl-list{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--text);
+    list-style:none;
+  }
+  .tl-list li{padding-left:16px;position:relative;margin-top:4px;color:var(--muted);}
+  .tl-list li::before{content:"›";position:absolute;left:0;color:var(--amber);}
+
+  @media(max-width:640px){
+    .tl-item{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* experience */
+  .exp-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--amber);
+    border-radius:4px;
+    padding:24px 28px;
+    margin-bottom:20px;
+  }
+  .exp-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:baseline;
+  }
+  .exp-role{font-family:var(--font-display);font-weight:600;font-size:18px;}
+  .exp-period{font-family:var(--font-mono);font-size:12.5px;color:var(--cyan);}
+  .exp-org{color:var(--muted);font-size:14px;margin-top:4px;}
+  .exp-list{margin-top:14px;list-style:none;font-size:14.5px;}
+  .exp-list li{padding-left:18px;position:relative;margin-top:6px;}
+  .exp-list li::before{content:"▹";position:absolute;left:0;color:var(--amber);font-size:12px;top:3px;}
+
+  /* projects */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media(max-width:640px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .proj-card:hover{border-color:var(--cyan);transform:translateY(-3px);}
+  .proj-index{font-family:var(--font-mono);color:var(--muted);font-size:12px;}
+  .proj-name{font-family:var(--font-display);font-weight:600;font-size:19px;margin-top:8px;}
+  .proj-desc{color:var(--muted);font-size:14.5px;margin-top:10px;}
+  .proj-stack{
+    margin-top:16px;
+    display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--cyan);
+    border:1px solid var(--line);
+    padding:4px 8px;
+    border-radius:4px;
+  }
+  .proj-link{
+    display:inline-block;
+    margin-top:16px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--amber);
+    border-bottom:1px solid transparent;
+  }
+  .proj-link:hover{border-color:var(--amber);}
+
+  /* skills */
+  .skill-block{margin-bottom:26px;}
+  .skill-key{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--amber);
+    margin-bottom:10px;
+    display:block;
+  }
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-tags span{
+    font-family:var(--font-mono);
+    font-size:13px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:4px;
+    color:var(--text);
+  }
+
+  /* langues + interet */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media(max-width:640px){.split{grid-template-columns:1fr;}}
+  .lang-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;}
+  .lang-row:last-child{border-bottom:1px solid var(--line);}
+  .lang-level{font-family:var(--font-mono);color:var(--cyan);font-size:12.5px;}
+  .interest-list{list-style:none;font-size:14.5px;}
+  .interest-list li{padding:10px 0;border-top:1px solid var(--line);}
+  .interest-list li:last-child{border-bottom:1px solid var(--line);}
+
+  /* contact / footer */
+  footer{
+    padding:80px 0 60px;
+    text-align:center;
+  }
+  .contact-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:48px 32px;
+    text-align:left;
+  }
+  .contact-panel .node-title{margin-bottom:6px;}
+  .contact-panel p{color:var(--muted);max-width:480px;margin-bottom:28px;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;}
+  .contact-links a{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    padding:12px 18px;
+    border-radius:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .contact-links a:hover{border-color:var(--amber);color:var(--amber);}
+  .foot-note{
+    margin-top:40px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .eyebrow::before{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="trace"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">STATUT // DISPONIBLE POUR OPPORTUNITÉS</div>
+    <h1>Mamadou Bocar <span>Mballo</span></h1>
+    <div class="role"><span class="k">rôle:</span> Développeur Logiciel & Administrateur Réseaux <span class="k">·</span> <span class="k">base:</span> Ziguinchor, Sénégal</div>
+    <p class="lede">Étudiant en Master Génie Logiciel, entre le code backend et l'infrastructure réseau. J'aime construire des systèmes qui tiennent debout — des API Spring Boot aux réseaux LAN qui ne tombent pas en panne.</p>
+    <div class="meta-row">
+      <div class="meta-chip">📍 Ziguinchor, Sénégal</div>
+      <div class="meta-chip">📞 <a href="tel:+221777733846">+221 77 773 38 46</a></div>
+      <div class="meta-chip">📧 <a href="mailto:mamadoubocarmballo@gmail.com">mamadoubocarmballo@gmail.com</a></div>
+    </div>
+  </header>
+
+  <section id="profil" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Profil</div><div class="node-tag">whoami</div></div>
+    </div>
+    <hr class="rule">
+    <div class="profile-card">
+      <p>Grâce à mes expériences académiques et professionnelles, j'ai développé des compétences en analyse des besoins, conception logicielle, administration réseau, maintenance préventive et corrective des postes informatiques, configuration des services réseau et résolution des incidents techniques. Autonome, rigoureux et orienté résultats, je m'adapte rapidement aux nouvelles technologies et aux environnements collaboratifs.</p>
+    </div>
+  </section>
+
+  <section id="formation" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Formation</div><div class="node-tag">education.log</div></div>
+    </div>
+    <hr class="rule">
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-year">2026 — Présent</div>
+        <div>
+          <div class="tl-title">Master 2 Informatique / Génie Logiciel</div>
+          <div class="tl-sub">Université Assane Seck de Ziguinchor</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2025 — 2026</div>
+        <div>
+          <div class="tl-title">Master 1 Informatique / Génie Logiciel</div>
+          <div class="tl-sub">Université Assane Seck de Ziguinchor</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2024 — 2025</div>
+        <div>
+          <div class="tl-title">Licence 3 en Ingénierie Informatique</div>
+          <div class="tl-sub">Université Assane Seck de Ziguinchor</div>
+          <ul class="tl-list">
+            <li>Administration des réseaux locaux (LAN)</li>
+            <li>Sécurité informatique et cryptographie</li>
+            <li>Développement backend avec Spring Boot (API REST, bases de données)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2023 — 2024</div>
+        <div>
+          <div class="tl-title">Licence 2 en Ingénierie Informatique</div>
+          <div class="tl-sub">Université Assane Seck de Ziguinchor</div>
+          <ul class="tl-list">
+            <li>Services réseau (DNS, DHCP, VPN)</li>
+            <li>Développement n-tier avec Jakarta EE</li>
+            <li>Développement mobile avec Android Studio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2022 — 2023</div>
+        <div>
+          <div class="tl-title">Licence 1 en Ingénierie Informatique</div>
+          <div class="tl-sub">Université Assane Seck de Ziguinchor</div>
+          <ul class="tl-list">
+            <li>Développement web (HTML, CSS, JavaScript), algorithmique (Pascal)</li>
+            <li>Électricité et électromagnétisme</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2021</div>
+        <div>
+          <div class="tl-title">Formation en Bureautique</div>
+          <div class="tl-sub">CRE Kolda — Word, Excel, PowerPoint (niveau avancé)</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">Août 2021</div>
+        <div>
+          <div class="tl-title">Baccalauréat Scientifique (S2)</div>
+          <div class="tl-sub">Lycée Alpha Molo Baldé, Kolda</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Expériences</div><div class="node-tag">uptime --history</div></div>
+    </div>
+    <hr class="rule">
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Stagiaire — Service Maintenance Informatique et Réseaux</div>
+        <div class="exp-period">Avr 2026 — Juil 2026</div>
+      </div>
+      <div class="exp-org">CROUS-Z, Ziguinchor</div>
+      <ul class="exp-list">
+        <li>Maintenance préventive et corrective du parc informatique</li>
+        <li>Installation et configuration des systèmes et logiciels</li>
+        <li>Administration du réseau local (LAN)</li>
+        <li>Assistance technique aux utilisateurs et déploiement des postes de travail</li>
+        <li>Sécurisation, sauvegarde des données et maintenance des équipements réseau</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Stagiaire Développeur Web — Intranet</div>
+        <div class="exp-period">Nov 2024 — Mars 2025</div>
+      </div>
+      <div class="exp-org">Alliance Française de Ziguinchor</div>
+      <ul class="exp-list">
+        <li>Analyse des besoins utilisateurs</li>
+        <li>Conception et développement d'un intranet</li>
+        <li>Mise en œuvre de solutions techniques adaptées</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Formateur en Développement Web</div>
+        <div class="exp-period">Sept 2024 — Oct 2024</div>
+      </div>
+      <div class="exp-org">CRE Kolda</div>
+      <ul class="exp-list">
+        <li>Formation HTML, CSS, JavaScript</li>
+        <li>Encadrement de projets pratiques</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Formateur en Bureautique</div>
+        <div class="exp-period">Sept 2022 — Oct 2022</div>
+      </div>
+      <div class="exp-org">CRE Kolda</div>
+      <ul class="exp-list">
+        <li>Formation Word, Excel, PowerPoint</li>
+        <li>Création de supports pédagogiques</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projets" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Projets</div><div class="node-tag">deployed --list</div></div>
+    </div>
+    <hr class="rule">
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-index">01</div>
+        <div class="proj-name">Gestion des pharmacies de garde</div>
+        <div class="proj-desc">Application permettant de consulter les pharmacies de garde en temps réel selon la localisation et la date.</div>
+        <div class="proj-stack">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Java</span>
+          <span class="tag">Thymeleaf</span>
+        </div>
+        <a class="proj-link" href="https://mapharmaciedegarde.com" target="_blank" rel="noopener">mapharmaciedegarde.com →</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-index">02</div>
+        <div class="proj-name">Astuce Les Traiteurs</div>
+        <div class="proj-desc">Site vitrine professionnel pour un restaurant traiteur, pensé pour convertir les visiteurs en clients.</div>
+        <div class="proj-stack">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <a class="proj-link" href="https://restotraiteurlesastuces.com" target="_blank" rel="noopener">restotraiteurlesastuces.com →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="competences" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Compétences</div><div class="node-tag">stack.json</div></div>
+    </div>
+    <hr class="rule">
+
+    <div class="skill-block">
+      <span class="skill-key">backend</span>
+      <div class="skill-tags"><span>Java</span><span>Spring Boot</span><span>Jakarta EE</span><span>API REST</span><span>Maven</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">frontend</span>
+      <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Thymeleaf</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">mobile & desktop</span>
+      <div class="skill-tags"><span>Android Studio (Java/XML)</span><span>Java Swing</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">données</span>
+      <div class="skill-tags"><span>MySQL</span><span>JDBC</span><span>UML</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">réseaux</span>
+      <div class="skill-tags"><span>LAN</span><span>DNS</span><span>DHCP</span><span>VPN</span><span>Routage</span><span>Switch</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">outils</span>
+      <div class="skill-tags"><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span><span>VS Code</span><span>WordPress</span></div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-key">bureautique & design</span>
+      <div class="skill-tags"><span>Word</span><span>Excel</span><span>PowerPoint</span><span>Photoshop</span><span>Illustrator</span></div>
+    </div>
+  </section>
+
+  <section id="infos" class="reveal">
+    <div class="node-head">
+      <div class="node-dot"></div>
+      <div><div class="node-title">Langues & Centres d'intérêt</div><div class="node-tag">locale.conf</div></div>
+    </div>
+    <hr class="rule">
+    <div class="split">
+      <div>
+        <div class="lang-row"><span>Français</span><span class="lang-level">COURANT</span></div>
+        <div class="lang-row"><span>Wolof</span><span class="lang-level">COURANT</span></div>
+        <div class="lang-row"><span>Pulaar</span><span class="lang-level">COURANT</span></div>
+        <div class="lang-row"><span>Anglais</span><span class="lang-level">INTERMÉDIAIRE</span></div>
+      </div>
+      <ul class="interest-list">
+        <li>Développement informatique & technologies émergentes</li>
+        <li>Lecture et développement personnel</li>
+        <li>Football</li>
+        <li>Permis de conduire — Catégorie B</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="contact" class="reveal">
+    <div class="contact-panel">
+      <div class="node-tag">ping --contact</div>
+      <div class="node-title" style="margin-top:8px;">Discutons de votre projet</div>
+      <p>Disponible pour un poste, un stage ou une mission freelance en développement logiciel ou administration réseau.</p>
+      <div class="contact-links">
+        <a href="mailto:mamadoubocarmballo@gmail.com">📧 mamadoubocarmballo@gmail.com</a>
+        <a href="tel:+221777733846">📞 +221 77 773 38 46</a>
+        <a href="https://github.com" target="_blank" rel="noopener">🔗 GitHub</a>
+      </div>
+    </div>
+    <div class="foot-note">Référence disponible sur demande — M. Sane, Directeur du Centre de Recherche et d'Essai de Kolda</div>
+  </footer>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  items.forEach(i=>io.observe(i));
+</script>
+
+</body>
+</html>
